@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Usuario</title>
+
+    <!-- Aqui eu ligo o arquivo de estilo (CSS) -->
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+    <div class="caixa">
+
+        <h1>Cadastro de Usuario</h1>
+        <p class="texto-cinza">Preencha os dados pessoais e o endereco.</p>
+
+        <!-- Esse paragrafo mostra as mensagens (aviso). Comeca vazio. -->
+        <p id="aviso" class="aviso"></p>
+
+        <!-- Botoes que trocam entre as duas partes -->
+        <div class="abas">
+            <button id="botaoAba1" class="aba-ativa" onclick="mostrarAba(1)">Dados Pessoais</button>
+            <button id="botaoAba2" onclick="mostrarAba(2)">Endereco</button>
+        </div>
+
+        <!-- PARTE 1: dados pessoais -->
+        <div id="parte1">
+
+            <label>Nome</label>
+            <input type="text" id="nome" placeholder="Maria">
+            <span class="erro" id="erroNome"></span>
+
+            <label>Sobrenome</label>
+            <input type="text" id="sobrenome" placeholder="Santos">
+            <span class="erro" id="erroSobrenome"></span>
+
+            <label>Genero</label>
+            <select id="genero">
+                <option value="">Selecione</option>
+                <option value="Masculino">Masculino</option>
+                <option value="Feminino">Feminino</option>
+                <option value="Outro">Outro</option>
+            </select>
+            <span class="erro" id="erroGenero"></span>
+
+            <button class="botao-azul" onclick="irParaParte2()">Proximo</button>
+
+        </div>
+
+        <!-- PARTE 2: endereco (comeca escondida) -->
+        <div id="parte2" style="display: none;">
+
+            <label>CEP</label>
+            <input type="text" id="cep" placeholder="01310-100" maxlength="9" onblur="buscarCep()">
+            <span class="erro" id="erroCep"></span>
+
+            <label>Estado</label>
+            <input type="text" id="estado" placeholder="UF" readonly>
+
+            <label>Rua</label>
+            <input type="text" id="rua" placeholder="Rua" readonly>
+
+            <label>Bairro</label>
+            <input type="text" id="bairro" placeholder="Bairro" readonly>
+
+            <label>Numero</label>
+            <input type="text" id="numero" placeholder="123">
+            <span class="erro" id="erroNumero"></span>
+
+            <label>Complemento</label>
+            <input type="text" id="complemento" placeholder="Apartamento, bloco (opcional)">
+
+            <button class="botao-cinza" onclick="mostrarAba(1)">Voltar</button>
+            <button class="botao-azul" onclick="salvar()">Salvar</button>
+
+        </div>
+
+    </div>
+
+    <!-- A janela do resumo (comeca escondida) -->
+    <div id="fundoEscuro" class="fundo-escuro" style="display: none;">
+        <div class="janela">
+            <h2>Resumo do Cadastro</h2>
+            <div id="textoResumo"></div>
+            <button class="botao-cinza" onclick="fecharResumo()">Editar</button>
+            <button class="botao-azul" onclick="confirmar()">Confirmar</button>
+        </div>
+    </div>
+
+    <!-- Aqui eu ligo o arquivo de JavaScript. Fica no final para o HTML carregar antes. -->
+    <script src="script.js"></script>
+
+</body>
+</html>
